@@ -1,0 +1,65 @@
+title: Lifecycle Guidance Test Catalog
+metadata:
+  id: TEST-RETIRED-STATEMENT-RECOMMENDATIONS
+  type: GuidanceCatalog
+  gemara-version: "1.1.0"
+  version: "2.0.0"
+  description: A retired guideline whose statement keeps a recommendation.
+  author:
+    id: test
+    name: Test Author
+    type: Human
+  mapping-references:
+    - id: SELF
+      title: Lifecycle Guidance Test Catalog
+      version: "2.0.0"
+
+type: Best Practice
+groups:
+  - id: fam-1
+    title: Family One
+    description: Test family.
+
+guidelines:
+  - id: GL-001
+    group: fam-1
+    title: Review Dependencies Before Each Release
+    objective: Keep third-party code reviewed.
+    statements:
+      - id: GL-001.1
+        text: Review new dependencies before they are merged.
+        recommendations:
+          - Use an automated dependency review in pull requests.
+
+  # A deprecated guideline still guides until it is retired, so it and its
+  # statements may keep their recommendations.
+  - id: GL-002
+    group: fam-1
+    title: Review Dependencies Quarterly
+    objective: Keep third-party code reviewed.
+    state: Deprecated
+    replaced-by:
+      reference-id: SELF
+      entry-id: GL-001
+    recommendations:
+      - Move to per-release review under GL-001.
+    statements:
+      - id: GL-002.1
+        text: Review every dependency once a quarter.
+        recommendations:
+          - Schedule the review in the team calendar.
+
+  # A retired guideline is a tombstone: no recommendations anywhere in it.
+  - id: GL-003
+    group: fam-1
+    title: Review Dependencies Yearly
+    objective: Keep third-party code reviewed.
+    state: Retired
+    replaced-by:
+      reference-id: SELF
+      entry-id: GL-001
+    statements:
+      - id: GL-003.1
+        text: Review every dependency once a year.
+        recommendations:
+          - Schedule the review at the start of the year.

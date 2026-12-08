@@ -16,7 +16,7 @@ import "list"
 	// controls is a list of unique controls defined by this catalog
 	controls?: [#Control, ...#Control] @go(Controls)
 
-	// when controls are listed, groups and metadata.applicability-groups are required, control ids must be unique, each control's group must be a declared group id, and each assessment requirement's applicability must name declared applicability groups
+	// when controls are listed, groups and metadata.applicability-groups are required, control ids must be unique, each control's group must be a declared group id, each assessment requirement's applicability must name declared applicability groups, and an assessment requirement may not outlive its control, so under a Retired control each must be Retired and under a Deprecated control each must be Deprecated or Retired
 	if controls != _|_ {
 		_uniqueControlIds: {for i, c in controls {(c.id): i}}
 		groups: [#Group, ...#Group]
@@ -30,6 +30,12 @@ import "list"
 			for j, ar in c."assessment-requirements" {
 				for k, a in ar.applicability {
 					_applicabilityValidation: "\(i)-\(j)-\(k)": _validApplicabilityIds & list.Contains(a)
+				}
+				if c.state == "Retired" if ar.state != "Retired" {
+					_lifecycleValidation: "\(i)-\(j)": error("assessment requirement \(ar.id) must be Retired because its control \(c.id) is Retired")
+				}
+				if c.state == "Deprecated" if ar.state != "Deprecated" if ar.state != "Retired" {
+					_lifecycleValidation: "\(i)-\(j)": error("assessment requirement \(ar.id) must be Deprecated or Retired because its control \(c.id) is Deprecated")
 				}
 			}
 		}
@@ -67,6 +73,11 @@ import "list"
 
 	// remarks is prose recording context or reasoning for content maintainers; it is not intended to be presented to consumers
 	remarks?: string
+
+	// replaced-by names a successor, so only a Deprecated or Retired control may set it
+	if state != "Deprecated" if state != "Retired" {
+		"replaced-by"?: error("replaced-by is only for a Deprecated or Retired control; set state, or remove replaced-by")
+	}
 }
 
 // AssessmentRequirement describes a tightly scoped, verifiable condition that must be satisfied and confirmed by an evaluator
@@ -95,5 +106,10 @@ import "list"
 	// retired assessment requirements must not have a recommendation
 	if state == "Retired" {
 		recommendation?: _|_
+	}
+
+	// replaced-by names a successor, so only a Deprecated or Retired assessment requirement may set it
+	if state != "Deprecated" if state != "Retired" {
+		"replaced-by"?: error("replaced-by is only for a Deprecated or Retired assessment requirement; set state, or remove replaced-by")
 	}
 }

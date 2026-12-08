@@ -1,0 +1,106 @@
+metadata:
+  id: TEST-RETIRED-ACTIVE-AR
+  type: ControlCatalog
+  gemara-version: "1.1.0"
+  version: "2.0.0"
+  description: A retired control whose assessment requirement leaves state out, so it is Active.
+  author:
+    id: test
+    name: Test Author
+    type: Human
+  mapping-references:
+    - id: SELF
+      title: Lifecycle Replaced-By Test Catalog
+      version: "2.0.0"
+  applicability-groups:
+    - id: production
+      title: Production
+      description: Production environments.
+
+title: Lifecycle Replaced-By Test Catalog
+groups:
+  - id: dp
+    title: Data Protection
+    description: Data protection controls.
+
+controls:
+  # An active control may tombstone one of its requirements and name the successor.
+  - id: TC-001
+    group: dp
+    title: Encrypt Data at Rest
+    objective: Ensure all stored data is encrypted.
+    assessment-requirements:
+      - id: TC-001.AR01
+        text: The system MUST encrypt all data at rest with AES-256 or stronger.
+        applicability:
+          - production
+      - id: TC-001.AR02
+        text: The system MUST encrypt all data at rest with 3DES.
+        applicability:
+          - production
+        state: Retired
+        replaced-by:
+          reference-id: SELF
+          entry-id: TC-001.AR01
+
+  # A deprecated control's requirements are deprecated or retired with it.
+  - id: TC-002
+    group: dp
+    title: Rotate Encryption Keys Manually
+    objective: Ensure encryption keys are rotated by an operator.
+    state: Deprecated
+    replaced-by:
+      reference-id: SELF
+      entry-id: TC-003
+    assessment-requirements:
+      - id: TC-002.AR01
+        text: An operator MUST rotate encryption keys every 90 days.
+        applicability:
+          - production
+        state: Deprecated
+        recommendation: Plan the move to automatic rotation under TC-003.
+        replaced-by:
+          reference-id: SELF
+          entry-id: TC-003.AR01
+      - id: TC-002.AR02
+        text: An operator MUST record each rotation in a paper log.
+        applicability:
+          - production
+        state: Retired
+
+  - id: TC-003
+    group: dp
+    title: Rotate Encryption Keys Automatically
+    objective: Ensure encryption keys are rotated without operator action.
+    assessment-requirements:
+      - id: TC-003.AR01
+        text: The key management service MUST rotate encryption keys at least every 90 days.
+        applicability:
+          - production
+
+  # A retired control keeps its id as a tombstone; all of its requirements are retired.
+  - id: TC-004
+    group: dp
+    title: Encrypt Data at Rest Using DES
+    objective: Ensure all stored data is encrypted using DES.
+    state: Retired
+    replaced-by:
+      reference-id: SELF
+      entry-id: TC-001
+    assessment-requirements:
+      - id: TC-004.AR01
+        text: The system MUST encrypt all data at rest using DES.
+        applicability:
+          - production
+
+  # A draft control is being piloted; its requirements may be active or draft.
+  - id: TC-005
+    group: dp
+    title: Encrypt Backups
+    objective: Ensure backups are encrypted.
+    state: Draft
+    assessment-requirements:
+      - id: TC-005.AR01
+        text: The backup system MUST encrypt every backup.
+        applicability:
+          - production

@@ -111,9 +111,17 @@ import "list"
 	// replaced-by references the guideline that supersedes this one when deprecated or retired
 	"replaced-by"?: #EntryMapping @go(ReplacedBy,optional=nillable) @yaml("replaced-by,omitempty")
 
-	// retired guidelines must not have recommendations
+	// retired guidelines must not have recommendations, on the guideline or on any of its statements
 	if state == "Retired" {
 		recommendations?: _|_
+		statements?: [...{
+			recommendations?: error("a statement of a Retired guideline must not have recommendations")
+		}]
+	}
+
+	// replaced-by names a successor, so only a Deprecated or Retired guideline may set it
+	if state != "Deprecated" if state != "Retired" {
+		"replaced-by"?: error("replaced-by is only for a Deprecated or Retired guideline; set state, or remove replaced-by")
 	}
 }
 

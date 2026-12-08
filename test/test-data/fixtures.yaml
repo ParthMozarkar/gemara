@@ -20,6 +20,13 @@ fixtures:
     schema:
       expect: ok
 
+  - files: [test/test-data/bad-assessment-requirement-active-replaced-by.yaml]
+    definition: '#ControlCatalog'
+    description: 'active assessment requirement that names a replacement'
+    schema:
+      expect: invalid
+      cue-error: 'replaced-by is only for a Deprecated or Retired assessment requirement'
+
   - files: [test/test-data/bad-audit-log-duplicate-result-id.yaml]
     definition: '#AuditLog'
     description: 'audit log with duplicate result id'
@@ -203,12 +210,26 @@ fixtures:
       expect: invalid
       cue-error: '_uniqueGroupIds."GRP-ACCESS"'
 
+  - files: [test/test-data/bad-control-active-replaced-by.yaml]
+    definition: '#ControlCatalog'
+    description: 'active control that names a replacement'
+    schema:
+      expect: invalid
+      cue-error: 'replaced-by is only for a Deprecated or Retired control'
+
   - files: [test/test-data/bad-control-catalog-duplicate-control-id.yaml]
     definition: '#ControlCatalog'
     description: 'control catalog with duplicate control id'
     schema:
       expect: invalid
       cue-error: '_uniqueControlIds."TC-001"'
+
+  - files: [test/test-data/bad-control-deprecated-with-draft-requirement.yaml]
+    definition: '#ControlCatalog'
+    description: 'deprecated control with a draft assessment requirement'
+    schema:
+      expect: invalid
+      cue-error: 'assessment requirement TC-002.AR02 must be Deprecated or Retired because its control TC-002 is Deprecated'
 
   - files: [test/test-data/bad-control-invalid-applicability.yaml]
     definition: '#ControlCatalog'
@@ -223,6 +244,13 @@ fixtures:
     schema:
       expect: invalid
       cue-error: '_groupValidation."0": invalid value ["access-control"]'
+
+  - files: [test/test-data/bad-control-retired-with-active-requirement.yaml]
+    definition: '#ControlCatalog'
+    description: 'retired control whose assessment requirement defaults to Active'
+    schema:
+      expect: invalid
+      cue-error: 'assessment requirement TC-004.AR01 must be Retired because its control TC-004 is Retired'
 
   - files: [test/test-data/bad-enforcement-clear-failed.yaml]
     definition: '#EnforcementLog'
@@ -349,6 +377,13 @@ fixtures:
       expect: invalid
       cue-error: '"assessment-logs".0.start: incomplete value'
 
+  - files: [test/test-data/bad-guidance-active-replaced-by.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'active guideline that names a replacement'
+    schema:
+      expect: invalid
+      cue-error: 'replaced-by is only for a Deprecated or Retired guideline'
+
   - files: [test/test-data/bad-guidance-dangling-see-also.yaml]
     definition: '#GuidanceCatalog'
     description: 'guideline with dangling see-also reference'
@@ -397,6 +432,13 @@ fixtures:
     schema:
       expect: invalid
       cue-error: 'guidelines.0.title: incomplete value string'
+
+  - files: [test/test-data/bad-guidance-retired-statement-recommendations.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'retired guideline whose statement keeps a recommendation'
+    schema:
+      expect: invalid
+      cue-error: 'a statement of a Retired guideline must not have recommendations'
 
   - files: [test/test-data/bad-lexicon-duplicate-term-id.yaml]
     definition: '#Lexicon'
@@ -996,6 +1038,12 @@ fixtures:
     schema:
       expect: ok
 
+  - files: [test/test-data/good-guidance-lifecycle.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'deprecated and retired guidelines with replaced-by, and recommendations only where the guideline is not retired'
+    schema:
+      expect: ok
+
   - files: [test/test-data/good-guidance-see-also.yaml]
     definition: '#GuidanceCatalog'
     description: 'guideline see-also references across ordering'
@@ -1005,6 +1053,12 @@ fixtures:
   - files: [test/test-data/good-lexicon.yaml]
     definition: '#Lexicon'
     description: 'valid lexicon'
+    schema:
+      expect: ok
+
+  - files: [test/test-data/good-lifecycle-replaced-by.yaml]
+    definition: '#ControlCatalog'
+    description: 'control and assessment requirement lifecycle states that agree, with replaced-by only on deprecated or retired entries'
     schema:
       expect: ok
 
