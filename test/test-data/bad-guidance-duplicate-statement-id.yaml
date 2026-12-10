@@ -1,0 +1,29 @@
+metadata:
+  id: TEST-DUPLICATE-STATEMENT-ID
+  type: GuidanceCatalog
+  gemara-version: "1.1.0"
+  version: "1.0.0"
+  description: Guidance catalog with two statements that share an id within one guideline.
+  author:
+    id: test
+    name: Test Author
+    type: Human
+
+title: Duplicate Statement Id Test
+type: Standard
+
+groups:
+  - id: sec
+    title: Security
+    description: Security guidelines.
+
+guidelines:
+  - id: GL-001
+    group: sec
+    title: Protect Credentials
+    objective: Credentials are stored and transmitted safely.
+    statements:
+      - id: GL-001.1
+        text: Credentials are never committed to source control.
+      - id: GL-001.1
+        text: Credentials are encrypted at rest.

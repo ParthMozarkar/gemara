@@ -363,6 +363,13 @@ fixtures:
       expect: invalid
       cue-error: '_uniqueGuidelineIds."AIR-PREV-001"'
 
+  - files: [test/test-data/bad-guidance-duplicate-statement-id.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'guideline with two statements sharing an id'
+    schema:
+      expect: invalid
+      cue-error: '_uniqueStatementIds."GL-001.1": conflicting values "statements[1]" and "statements[0]"'
+
   - files: [test/test-data/bad-guidance-empty-list.yaml]
     definition: '#GuidanceCatalog'
     description: 'guidance catalog with empty guidelines list'
@@ -999,6 +1006,12 @@ fixtures:
   - files: [test/test-data/good-guidance-see-also.yaml]
     definition: '#GuidanceCatalog'
     description: 'guideline see-also references across ordering'
+    schema:
+      expect: ok
+
+  - files: [test/test-data/good-guidance-statement-ids.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'statement ids unique within each guideline and repeated across guidelines'
     schema:
       expect: ok
 

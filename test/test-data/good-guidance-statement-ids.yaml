@@ -1,0 +1,39 @@
+metadata:
+  id: TEST-STATEMENT-IDS
+  type: GuidanceCatalog
+  gemara-version: "1.1.0"
+  version: "1.0.0"
+  description: Guidance catalog whose statement ids are unique within each guideline and repeat across guidelines.
+  author:
+    id: test
+    name: Test Author
+    type: Human
+
+title: Statement Id Scope Test
+type: Standard
+
+groups:
+  - id: sec
+    title: Security
+    description: Security guidelines.
+
+guidelines:
+  - id: GL-001
+    group: sec
+    title: Protect Credentials
+    objective: Credentials are stored and transmitted safely.
+    statements:
+      - id: "1"
+        text: Credentials are never committed to source control.
+      - id: "2"
+        text: Credentials are encrypted at rest.
+  - id: GL-002
+    group: sec
+    title: Rotate Credentials
+    objective: Credentials are replaced before they can be misused.
+    statements:
+      # The same ids as GL-001: statement ids only need to be unique within their guideline
+      - id: "1"
+        text: Credentials are rotated at least every ninety days.
+      - id: "2"
+        text: Credentials are rotated immediately after a suspected exposure.

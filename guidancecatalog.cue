@@ -96,6 +96,11 @@ import "list"
 	// statements is a list of structural sub-requirements within a guideline
 	statements?: [#Statement, ...#Statement] @go(Statements)
 
+	// statement ids must be unique within a guideline
+	if statements != _|_ {
+		_uniqueStatementIds: {for i, s in statements {(s.id): "statements[\(i)]"}}
+	}
+
 	// principles documents the relationship between this guideline and one or more principles
 	"principles"?: [#MultiEntryMapping, ...#MultiEntryMapping] @go(Principles) @yaml("principles,omitempty")
 
@@ -120,7 +125,7 @@ import "list"
 // Statement represents a structural sub-requirement within a guideline;
 // They do not increase strictness and all statements within a guideline apply together
 #Statement: {
-	// id allows this entry to be referenced by other elements
+	// id allows this entry to be referenced by other elements; it must be unique among the statements of its guideline
 	id: string
 
 	// title describes the contents of this statement

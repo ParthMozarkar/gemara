@@ -1291,6 +1291,7 @@ components:
       - group
       type: object
       x-rules:
+      - statement ids must be unique within a guideline
       - retired guidelines must not have recommendations
       x-status: experimental
     ImplementationDetails:
@@ -2295,7 +2296,7 @@ components:
         They do not increase strictness and all statements within a guideline apply together
       properties:
         id:
-          description: id allows this entry to be referenced by other elements
+          description: id allows this entry to be referenced by other elements; it must be unique among the statements of its guideline
           type: string
         recommendations:
           description: recommendations is a list of non-binding suggestions to aid in evaluation or enforcement of the statement
