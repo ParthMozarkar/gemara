@@ -1,0 +1,37 @@
+title: No-Match Source Also Mapped Test
+metadata:
+  id: TEST-MAP-NO-MATCH-MAPPED
+  version: "1.0.0"
+  type: MappingDocument
+  gemara-version: "1.1.0"
+  description: A source mapped as no-match that another mapping gives a target.
+  author:
+    id: test
+    name: Test Author
+    type: Human
+  mapping-references:
+    - id: OSPS
+      title: Open Source Project Security Baseline
+      version: "2025.03.03"
+    - id: CRA
+      title: EU Cyber Resilience Act - Annex I
+      version: "2024/2847"
+
+source-reference:
+  reference-id: OSPS
+  entry-type: Control
+target-reference:
+  reference-id: CRA
+  entry-type: Guideline
+
+mappings:
+  - id: GV01-2.1
+    source: OSPS-GV-01
+    relationship: relates-to
+    targets:
+      - entry-id: "2.1"
+
+  - id: GV01-no-match
+    source: OSPS-GV-01
+    relationship: no-match
+    remarks: CRA Annex I has no requirement for governance documentation.

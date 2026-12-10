@@ -1501,6 +1501,8 @@ components:
       - source
       - relationship
       type: object
+      x-rules:
+      - a target entry may appear only once in a mapping, so its strength, confidence-level and rationale have one meaning
       x-status: experimental
     MappingDocument:
       description: MappingDocument captures the user's intent for how entries in a source artifact relate to entries in a target artifact
@@ -1553,6 +1555,7 @@ components:
       type: object
       x-rules:
       - mapping ids must be unique
+      - a source mapped as no-match has no counterpart in the target artifact, so no other mapping may give it targets
       x-status: experimental
     MappingReference:
       description: |-

@@ -1,0 +1,55 @@
+title: Target And No-Match Scope Test
+metadata:
+  id: TEST-MAP-TARGET-SCOPE
+  version: "1.0.0"
+  type: MappingDocument
+  gemara-version: "1.1.0"
+  description: Valid uses that the target and no-match rules must keep accepting.
+  author:
+    id: test
+    name: Test Author
+    type: Human
+  mapping-references:
+    - id: OSPS
+      title: Open Source Project Security Baseline
+      version: "2025.03.03"
+    - id: CRA
+      title: EU Cyber Resilience Act - Annex I
+      version: "2024/2847"
+
+source-reference:
+  reference-id: OSPS
+  entry-type: Control
+target-reference:
+  reference-id: CRA
+  entry-type: Guideline
+
+mappings:
+  # The same target entry may appear in more than one mapping
+  - id: QA02-2.1
+    source: OSPS-QA-02
+    relationship: relates-to
+    targets:
+      - entry-id: "2.1"
+  - id: VM01-2.1
+    source: OSPS-VM-01
+    relationship: supports
+    targets:
+      - entry-id: "2.1"
+      - entry-id: "2.5"
+
+  # A source may be mapped more than once when none of its mappings is no-match
+  - id: VM01-2.6
+    source: OSPS-VM-01
+    relationship: relates-to
+    targets:
+      - entry-id: "2.6"
+
+  # Repeating a no-match for the same source is redundant but does not contradict itself
+  - id: GV01-no-match
+    source: OSPS-GV-01
+    relationship: no-match
+  - id: GV01-no-match-again
+    source: OSPS-GV-01
+    relationship: no-match
+    remarks: Re-reviewed against the 2024/2847 text; still no counterpart.

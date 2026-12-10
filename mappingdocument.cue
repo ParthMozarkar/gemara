@@ -28,6 +28,22 @@ package gemara
 	// mapping ids must be unique
 	_uniqueMappingIds: {for i, m in mappings {(m.id): i}}
 
+	// a source mapped as no-match has no counterpart in the target artifact, so no other mapping may give it targets
+	_noMatchSourceMapped: {
+		for source, uses in {
+			for i, m in mappings {
+				(m.source): "mappings[\(i)]": m.relationship
+			}
+		} {
+			let noMatch = [for at, r in uses if _noMatchRelationship[r] != _|_ {at}]
+			let mapped = [for at, r in uses if _noMatchRelationship[r] == _|_ {at}]
+			if len(noMatch) > 0 if len(mapped) > 0 {
+				(source): error("source \(source) is mapped at \(mapped[0]), but \(noMatch[0]) maps it as no-match, which says it has no counterpart in the target artifact")
+			}
+		}
+	}
+	_noMatchRelationship: {"no-match": true}
+
 	// remarks is prose regarding this mapping document
 	remarks?: string
 }
@@ -87,6 +103,11 @@ package gemara
 
 	// remarks is general prose regarding this mapping
 	remarks?: string
+
+	// a target entry may appear only once in a mapping, so its strength, confidence-level and rationale have one meaning
+	if targets != _|_ {
+		_uniqueTargetEntryIds: {for i, t in targets {(t."entry-id"): "targets[\(i)]"}}
+	}
 }
 
 // RelationshipType enumerates the nature of the mapping between entries.

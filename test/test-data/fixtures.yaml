@@ -426,6 +426,20 @@ fixtures:
       expect: invalid
       cue-error: '_uniqueMappingIds."DUP-01"'
 
+  - files: [test/test-data/bad-mapping-duplicate-target-entry-id.yaml]
+    definition: '#MappingDocument'
+    description: 'mapping that lists the same target entry twice'
+    schema:
+      expect: invalid
+      cue-error: '_uniqueTargetEntryIds."2.5": conflicting values "targets[1]" and "targets[0]"'
+
+  - files: [test/test-data/bad-mapping-no-match-source-also-mapped.yaml]
+    definition: '#MappingDocument'
+    description: 'source mapped as no-match that another mapping gives a target'
+    schema:
+      expect: invalid
+      cue-error: 'source OSPS-GV-01 is mapped at mappings[0], but mappings[1] maps it as no-match'
+
   - files: [test/test-data/bad-mapping-no-target.yaml]
     definition: '#MappingDocument'
     description: 'mapping missing targets for non-no-match relationship'
@@ -1023,6 +1037,12 @@ fixtures:
   - files: [test/test-data/good-mapping-strength-boundaries.yaml]
     definition: '#MappingDocument'
     description: 'valid mapping document with strength boundaries'
+    schema:
+      expect: ok
+
+  - files: [test/test-data/good-mapping-target-scope.yaml]
+    definition: '#MappingDocument'
+    description: 'repeated targets across mappings and repeated no-match for one source stay valid'
     schema:
       expect: ok
 

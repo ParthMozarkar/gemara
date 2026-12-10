@@ -1,0 +1,37 @@
+title: Duplicate Target Entry Test
+metadata:
+  id: TEST-MAP-DUP-TARGET
+  version: "1.0.0"
+  type: MappingDocument
+  gemara-version: "1.1.0"
+  description: A mapping that lists the same target entry twice, with different strengths.
+  author:
+    id: test
+    name: Test Author
+    type: Human
+  mapping-references:
+    - id: OSPS
+      title: Open Source Project Security Baseline
+      version: "2025.03.03"
+    - id: CRA
+      title: EU Cyber Resilience Act - Annex I
+      version: "2024/2847"
+
+source-reference:
+  reference-id: OSPS
+  entry-type: Control
+target-reference:
+  reference-id: CRA
+  entry-type: Guideline
+
+mappings:
+  - id: VM01-vuln-handling
+    source: OSPS-VM-01
+    relationship: supports
+    targets:
+      - entry-id: "2.5"
+        strength: 8
+        rationale: A CVD policy sets a response timeframe for reported vulnerabilities.
+      - entry-id: "2.5"
+        strength: 3
+        rationale: A CVD policy alone does not remediate anything.

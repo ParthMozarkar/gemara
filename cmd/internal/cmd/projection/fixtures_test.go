@@ -48,6 +48,7 @@ var repoFixtures = []struct {
 	{"test/test-data/good-mapping-document.yaml", "MappingDocument"},
 	{"test/test-data/good-aigf-nist-mapping.yaml", "MappingDocument"},
 	{"test/test-data/good-mapping-strength-boundaries.yaml", "MappingDocument"},
+	{"test/test-data/good-mapping-target-scope.yaml", "MappingDocument"},
 	{"test/test-data/good-lexicon.yaml", "Lexicon"},
 	{"test/test-data/pvtr-baseline-scan.yaml", "EvaluationLog"},
 	{"test/test-data/good-evaluation-log-unstarted.yaml", "EvaluationLog"},
